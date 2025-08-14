@@ -1,0 +1,21 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Installing build tools..."
+      - apt-get update -y
+      - apt-get install -y build-essential
+  build:
+    commands:
+      - echo "Build started on $(date)"
+      - echo "Compiling C++ code..."
+      - g++ main.cpp -o main
+  post_build:
+    commands:
+      - echo "Build completed on $(date)"
+
+artifacts:
+  files:
+    - main
+
